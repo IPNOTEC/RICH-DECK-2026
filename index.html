@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>IPNOTEC · RICH DECK · Seed ₹45L · Full Pitch</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+/* ========== RICH_DECK THEME (WIN98 + CRT + TERMINAL) ========== */
+:root {
+  --bg: #000000;
+  --term-green: #33FF00;
+  --term-amber: #FFB000;
+  --term-cyan: #00C8FF;
+  --term-teal: #00B294;
+  --term-orange: #FF6200;
+  --term-violet: #BF00FF;
+  --term-red: #FF3838;
+  --term-dim: #0a3a0a;
+  --pixel: 'Press Start 2P', monospace;
+  --term: 'VT323', monospace;
+  --mono: 'IBM Plex Mono', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { background:#000; overflow:hidden; height:100%; width:100%; }
+body {
+  font-family: var(--term);
+  color: var(--term-green);
+  background: #000;
+  font-size: 18px;
+  position: relative;
+}
+body::after {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:9998;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+}
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:9997;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.6) 100%);
+}
+
+.shell {
+  width: 100vw; height: 100vh;
+  background: #000;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Top status bar */
+.status-bar {
+  min-height: 56px;
+  background: linear-gradient(180deg, #0A246A 0%, #3A6EA5 30%, #0A246A 100%);
+  border-bottom: 2px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  flex-shrink: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sb-brand {
+  font-family: var(--pixel);
+  font-size: 12px;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sb-brand .ip { color: var(--term-green); text-shadow: 0 0 6px rgba(51,255,0,0.7); }
+.sb-brand .nost { color: var(--term-amber); }
+.sb-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.sb-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--term);
+  font-size: 20px;
+  color: var(--term-green);
+}
+.sb-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--term-green);
+  box-shadow: 0 0 6px var(--term-green);
+  animation: blink90 1.5s step-end infinite;
+}
+.sb-clock {
+  font-family: var(--term);
+  font-size: 20px;
+  color: #fff;
+  background: #000080;
+  border: 1px inset #808080;
+  padding: 2px 10px;
+}
+@keyframes blink90 { 0%,49%{opacity:1;} 50%,100%{opacity:0.15;} }
+
+/* FOUNDER button with slow blinking LED */
+.founder-wrap {
+  position: relative;
+  display: inline-block;
+  padding-top: 10px;
+}
+.founder-bulb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--term-green);
+  animation: slow-bulb 2.2s ease-in-out infinite;
+  z-index: 5;
+}
+.founder-bulb::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid #222;
+  background: transparent;
+}
+@keyframes slow-bulb {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 14px var(--term-green), 0 0 6px var(--term-green), inset 0 0 4px #aaffaa;
+  }
+  50% {
+    opacity: 0.22;
+    box-shadow: 0 0 2px var(--term-green);
+  }
+}
+.founder-btn {
+  background: #005500 !important;
+  border: 2px outset var(--term-green) !important;
+  color: var(--term-green) !important;
+  text-shadow: 0 0 6px rgba(51,255,0,0.8);
+  font-family: var(--pixel);
+  font-size: 9px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.founder-btn:active { border-style: inset !important; }
+.founder-btn:hover { background: #007000 !important; }
+
+/* slide counter + pdf button */
+.tb-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.slide-counter {
+  font-family: var(--term);
+  font-size: 18px;
+  color: #C0C0C0;
+  background: #000080;
+  border: 1px inset #808080;
+  padding: 4px 12px;
+}
+.slide-counter strong {
+  color: var(--term-green);
+  font-family: var(--pixel);
+  font-size: 14px;
+}
+.tb-btn {
+  background: #D4D0C8;
+  border: 2px outset #fff;
+  color: #000;
+  font-family: var(--pixel);
+  font-size: 9px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.tb-btn:active { border-style: inset; }
+.tb-btn.primary {
+  background: #008000;
+  border-color: var(--term-green);
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* SIDE NAV */
+.sidenav {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  bottom: 0;
+  width: 270px;
+  background: #1a1a1a;
+  border-right: 2px solid #000;
+  overflow-y: auto;
+  z-index: 900;
+  padding: 8px 0;
+  font-family: var(--mono);
+  transform: translateX(0);
+  transition: transform 0.2s;
+}
+.sn-section {
+  font-family: var(--pixel);
+  font-size: 9px;
+  color: var(--term-amber);
+  padding: 14px 18px 6px;
+  letter-spacing: 0.1em;
+}
+.sn-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-family: var(--term);
+  font-size: 20px;
+  color: #aaa;
+  border-left: 3px solid transparent;
+}
+.sn-item:hover { background: #2a2a2a; color: var(--term-green); }
+.sn-item.active {
+  background: #000;
+  border-left-color: var(--term-green);
+  color: var(--term-green);
+  text-shadow: 0 0 4px rgba(51,255,0,0.5);
+}
+.sn-num {
+  font-family: var(--pixel);
+  font-size: 11px;
+  color: #808080;
+  min-width: 32px;
+}
+
+/* main area */
+.main {
+  margin-top: 56px;
+  margin-left: 270px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  padding: 20px;
+  background: #000;
+}
+.slide {
+  display: none;
+  background: #0a0a0a;
+  border: 2px outset #808080;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  position: relative;
+  min-height: calc(100vh - 120px);
+}
+.slide.active { display: block; }
+
+/* slide header */
+.slide-header {
+  border-bottom: 2px solid #333;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sh-eyebrow {
+  font-family: var(--pixel);
+  font-size: 11px;
+  color: var(--term-amber);
+}
+.sh-title {
+  font-family: var(--pixel);
+  font-size: 22px;
+  color: #fff;
+  margin-top: 6px;
+  line-height: 1.3;
+}
+.sh-subtitle {
+  font-family: var(--term);
+  font-size: 22px;
+  color: var(--term-green);
+  margin-top: 8px;
+}
+.sh-tag {
+  background: #000080;
+  border: 1px inset #808080;
+  padding: 6px 14px;
+  font-family: var(--pixel);
+  font-size: 10px;
+  color: #fff;
+}
+.sh-tag.yellow { background: #806000; border-color: var(--term-amber); color: var(--term-amber); }
+.sh-tag.live { background: #005500; border-color: var(--term-green); color: var(--term-green); }
+
+/* KPI tiles */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin: 28px 0;
+}
+.kpi-tile {
+  background: #111;
+  border: 2px outset #808080;
+  padding: 18px;
+  border-bottom: 5px solid var(--term-green);
+}
+.kpi-tile.cyan { border-bottom-color: var(--term-cyan); }
+.kpi-tile.yellow { border-bottom-color: var(--term-amber); }
+.kpi-tile.teal { border-bottom-color: var(--term-teal); }
+.kpi-tile.orange { border-bottom-color: var(--term-orange); }
+.kpi-tile.violet { border-bottom-color: var(--term-violet); }
+.kpi-label {
+  font-family: var(--pixel);
+  font-size: 10px;
+  color: #808080;
+}
+.kpi-value {
+  font-family: var(--term);
+  font-size: 44px;
+  font-weight: bold;
+  color: var(--term-green);
+  line-height: 1;
+  margin-top: 4px;
+}
+.kpi-value.cyan { color: var(--term-cyan); }
+.kpi-value.yellow { color: var(--term-amber); }
+.kpi-value.teal { color: var(--term-teal); }
+.kpi-value.orange { color: var(--term-orange); }
+.kpi-value.violet { color: var(--term-violet); }
+.kpi-sub { font-family: var(--mono); font-size: 12px; color: #aaa; margin-top: 4px; }
+
+/* tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 24px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 15px;
+  background: #050505;
+}
+thead {
+  background: #0A246A;
+  border-bottom: 2px solid var(--term-green);
+}
+th {
+  text-align: left;
+  padding: 12px 14px;
+  font-family: var(--pixel);
+  font-size: 11px;
+  color: var(--term-amber);
+}
+th.num { text-align: right; }
+td {
+  padding: 12px 14px;
+  color: #ccc;
+  border-bottom: 1px solid #222;
+  font-size: 15px;
+}
+td.num { text-align: right; font-weight: bold; }
+td.num.cyan { color: var(--term-cyan); }
+td.num.yellow { color: var(--term-amber); }
+td.num.teal { color: var(--term-teal); }
+td.num.orange { color: var(--term-orange); }
+td.highlight, td.num.highlight { color: var(--term-green); font-weight: bold; }
+td.yellow { color: var(--term-amber); }
+tr.total td { background: #0A246A; font-weight: bold; color: white; border-top: 2px solid var(--term-green); }
+
+/* 5x5 matrix on slide 14 */
+.matrix-table th, .matrix-table td {
+  text-align: center;
+  padding: 12px 8px;
+  font-family: var(--mono);
+}
+.matrix-table th:first-child,
+.matrix-table td:first-child {
+  text-align: left;
+  color: #ccc;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: normal;
+}
+.matrix-table th.us-th {
+  background: #806000;
+  color: var(--term-amber);
+  border-left: 2px solid var(--term-amber);
+  border-right: 2px solid var(--term-amber);
+}
+.matrix-table td.us-col {
+  background: rgba(255, 176, 0, 0.08);
+  border-left: 2px solid var(--term-amber);
+  border-right: 2px solid var(--term-amber);
+}
+.matrix-table td.check { color: var(--term-green); font-size: 22px; font-weight: bold; }
+.matrix-table td.cross { color: #555; font-size: 20px; }
+.matrix-table td.us-col.check { color: var(--term-amber); background: rgba(255,176,0,0.15); }
+
+/* cards */
+.content-grid {
+  display: grid;
+  gap: 24px;
+  margin: 24px 0;
+}
+.content-grid.two { grid-template-columns: 1fr 1fr; }
+.content-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.card {
+  background: #111;
+  border-left: 5px solid var(--term-green);
+  padding: 18px;
+}
+.card.cyan { border-left-color: var(--term-cyan); }
+.card.yellow { border-left-color: var(--term-amber); }
+.card.teal { border-left-color: var(--term-teal); }
+.card.orange { border-left-color: var(--term-orange); }
+.card.violet, .card.purple { border-left-color: var(--term-violet); }
+.card.red { border-left-color: var(--term-red); }
+.card-title {
+  font-family: var(--pixel);
+  font-size: 12px;
+  color: #fff;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.4;
+}
+.card-num {
+  background: var(--term-green);
+  color: #000;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--pixel);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.card-body {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: #bbb;
+  line-height: 1.6;
+}
+.card-body strong { color: var(--term-green); }
+.card.cyan .card-body strong { color: var(--term-cyan); }
+.card.yellow .card-body strong { color: var(--term-amber); }
+
+.section-label {
+  font-family: var(--pixel);
+  font-size: 11px;
+  color: var(--term-amber);
+  margin: 24px 0 8px;
+  letter-spacing: 0.1em;
+}
+
+/* callout */
+.callout {
+  background: linear-gradient(90deg, rgba(51,255,0,0.1), transparent);
+  border-left: 5px solid var(--term-green);
+  padding: 16px 20px;
+  margin: 24px 0;
+  font-family: var(--term);
+  font-size: 22px;
+  color: #ddd;
+}
+.callout.cyan {
+  background: linear-gradient(90deg, rgba(0,200,255,0.1), transparent);
+  border-left-color: var(--term-cyan);
+}
+.highlight-box, .highlight {
+  background: #0a1a0a;
+  border: 2px solid var(--term-green);
+  padding: 24px;
+  margin: 24px 0;
+  position: relative;
+}
+.highlight-box::before {
+  content: 'KEY MESSAGE';
+  position: absolute;
+  top: -14px;
+  left: 14px;
+  background: var(--term-green);
+  color: #000;
+  font-family: var(--pixel);
+  font-size: 9px;
+  padding: 2px 10px;
+}
+.highlight-box-text, .highlight-text {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: #eee;
+  line-height: 1.6;
+}
+.highlight-box-text strong, .highlight-text strong { color: var(--term-green); }
+
+/* shipped callout (slide 16) */
+.shipped-callout {
+  background: linear-gradient(90deg, rgba(255,176,0,0.12), transparent);
+  border: 2px solid var(--term-amber);
+  padding: 20px;
+  margin: 24px 0;
+}
+.shipped-callout-text {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: #eee;
+  line-height: 1.6;
+}
+.shipped-callout-text strong { color: var(--term-amber); }
+
+/* cover */
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - 160px);
+  text-align: center;
+}
+.cover-logo {
+  font-family: var(--pixel);
+  font-size: 64px;
+  color: var(--term-green);
+  text-shadow: 0 0 16px var(--term-green);
+  margin-bottom: 24px;
+}
+.cover-tagline {
+  font-family: var(--pixel);
+  font-size: 18px;
+  color: #fff;
+}
+.cover-italic {
+  font-family: var(--term);
+  font-size: 32px;
+  color: var(--term-amber);
+  margin: 20px 0;
+}
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  font-family: var(--mono);
+  font-size: 15px;
+  color: #aaa;
+  margin-top: 32px;
+}
+.cover-meta > div { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta strong { color: var(--term-green); }
+
+/* step flow */
+.step-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 24px 0;
+}
+.step {
+  flex: 1;
+  background: #111;
+  border-top: 3px solid var(--term-green);
+  padding: 16px;
+  min-width: 150px;
+}
+.step-num { font-family: var(--pixel); font-size: 28px; color: var(--term-green); }
+.step-text { font-family: var(--mono); font-size: 13px; color: #bbb; margin-top: 6px; }
+
+/* three pillar */
+.three-pillar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 28px 0;
+}
+.pillar {
+  background: #111;
+  padding: 24px;
+  text-align: center;
+  flex: 1;
+  min-width: 160px;
+  border-top: 4px solid #555;
+}
+.pillar.us { border-top-color: var(--term-amber); background: #1a1a00; }
+.pillar-name { font-family: var(--pixel); font-size: 14px; color: #fff; }
+.pillar-stat { font-family: var(--term); font-size: 36px; color: var(--term-green); margin-top: 8px; }
+.pillar-arrow { font-family: var(--term); font-size: 36px; color: var(--term-amber); }
+
+/* wave grid */
+.wave-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.wave {
+  background: #111;
+  padding: 20px;
+  border-bottom: 4px solid var(--term-green);
+}
+.wave-trigger { font-family: var(--pixel); font-size: 9px; color: var(--term-amber); }
+.wave-title { font-family: var(--pixel); font-size: 12px; color: #fff; margin: 8px 0; line-height: 1.4; }
+
+/* expandable */
+.expandable {
+  background: #111;
+  border: 1px solid #333;
+  margin: 20px 0;
+}
+.exp-header {
+  padding: 14px;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--term-amber);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.exp-arrow { color: var(--term-green); transition: transform 0.2s; }
+.expandable.open .exp-arrow { transform: rotate(90deg); }
+.exp-body {
+  display: none;
+  padding: 14px;
+  border-top: 1px solid #333;
+  background: #050505;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: #bbb;
+  line-height: 1.7;
+}
+.expandable.open .exp-body { display: block; }
+.exp-body a { color: var(--term-cyan); text-decoration: none; }
+.exp-body a:hover { text-decoration: underline; }
+
+/* chart */
+.chart-wrap {
+  background: #0a0a0a;
+  border: 2px inset #808080;
+  padding: 20px;
+  margin: 24px 0;
+  height: 300px;
+  position: relative;
+}
+
+/* final slide */
+.final {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - 160px);
+}
+.final-logo {
+  font-family: var(--pixel);
+  font-size: 60px;
+  color: var(--term-green);
+  text-shadow: 0 0 20px var(--term-green);
+  margin-bottom: 32px;
+}
+.final-cta-link {
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+  margin: 0 auto;
+}
+.final-cta {
+  font-family: var(--pixel);
+  font-size: 28px;
+  color: #fff;
+  line-height: 1.4;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 4px rgba(255,255,255,0.3);
+}
+.final-cta-link:hover .final-cta {
+  text-shadow: 0 0 24px var(--term-green), 0 0 12px var(--term-green);
+  color: var(--term-green);
+  transform: scale(1.03);
+}
+.final-line {
+  width: 180px;
+  height: 2px;
+  background: var(--term-green);
+  box-shadow: 0 0 8px var(--term-green);
+  margin: 32px auto;
+}
+.final-italic {
+  font-family: var(--term);
+  font-size: 30px;
+  color: var(--term-amber);
+  margin-bottom: 16px;
+}
+.easter-egg {
+  font-family: var(--term);
+  font-size: 16px;
+  color: var(--term-violet);
+  text-shadow: 0 0 8px rgba(191, 0, 255, 0.6);
+  margin-top: 16px;
+  letter-spacing: 0.18em;
+  animation: violet-pulse 2.4s ease-in-out infinite;
+}
+@keyframes violet-pulse {
+  0%, 100% { opacity: 0.75; text-shadow: 0 0 6px rgba(191,0,255,0.5); }
+  50% { opacity: 1; text-shadow: 0 0 16px rgba(191,0,255,0.95), 0 0 4px rgba(191,0,255,0.8); }
+}
+.final-footer {
+  margin-top: 40px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #888;
+  line-height: 1.8;
+}
+
+/* navigation arrows */
+.nav-arrows {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  gap: 14px;
+  z-index: 1000;
+}
+.nav-arrow {
+  width: 56px;
+  height: 56px;
+  background: #D4D0C8;
+  border: 3px outset #fff;
+  font-size: 32px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--pixel);
+  color: #000;
+}
+.nav-arrow:active { border-style: inset; }
+.nav-arrow:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.slide-footer {
+  margin-top: 40px;
+  border-top: 1px solid #333;
+  padding-top: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #666;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ============= FOUNDER MODAL (Win98 dialog styled) ============= */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 10000;
+  backdrop-filter: blur(3px);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: #0a0a0a;
+  border: 3px outset #C0C0C0;
+  width: 100%;
+  max-width: 460px;
+  font-family: var(--mono);
+  box-shadow: 0 0 32px rgba(51,255,0,0.3);
+}
+.modal-titlebar {
+  background: linear-gradient(90deg, #0A246A 0%, #3A6EA5 50%, #0A246A 100%);
+  color: #fff;
+  padding: 8px 12px;
+  font-family: var(--pixel);
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #000;
+}
+.modal-close {
+  background: #D4D0C8;
+  border: 2px outset #fff;
+  width: 24px;
+  height: 20px;
+  font-family: var(--pixel);
+  font-size: 12px;
+  cursor: pointer;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.modal-close:active { border-style: inset; }
+.modal-body {
+  padding: 22px 20px;
+  background: #0a0a0a;
+}
+.modal-intro {
+  font-family: var(--term);
+  font-size: 18px;
+  color: var(--term-green);
+  margin-bottom: 18px;
+  line-height: 1.4;
+  text-shadow: 0 0 4px rgba(51,255,0,0.4);
+}
+.modal-intro::before {
+  content: '> ';
+  color: var(--term-amber);
+}
+.modal-field { margin-bottom: 16px; }
+.modal-field label {
+  display: block;
+  font-family: var(--pixel);
+  font-size: 9px;
+  color: var(--term-amber);
+  margin-bottom: 6px;
+  letter-spacing: 0.1em;
+}
+.modal-field label .req { color: var(--term-red); }
+.modal-field input,
+.modal-field select {
+  width: 100%;
+  background: #000;
+  border: 2px inset #808080;
+  color: var(--term-green);
+  font-family: var(--term);
+  font-size: 18px;
+  padding: 8px 10px;
+  outline: none;
+}
+.modal-field input:focus,
+.modal-field select:focus {
+  border-color: var(--term-green);
+  box-shadow: 0 0 6px rgba(51,255,0,0.5);
+}
+.modal-field input::placeholder { color: #444; }
+.modal-field select { cursor: pointer; }
+.modal-submit {
+  width: 100%;
+  background: #005500;
+  border: 3px outset var(--term-green);
+  color: var(--term-green);
+  font-family: var(--pixel);
+  font-size: 12px;
+  padding: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+  text-shadow: 0 0 6px rgba(51,255,0,0.8);
+  letter-spacing: 0.05em;
+}
+.modal-submit:hover { background: #007000; }
+.modal-submit:active { border-style: inset; }
+.modal-err {
+  display: none;
+  color: var(--term-red);
+  font-family: var(--term);
+  font-size: 16px;
+  margin-top: 10px;
+  text-align: center;
+}
+.modal-err.show { display: block; }
+.modal-hint {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #666;
+  text-align: center;
+  margin-top: 14px;
+}
+.modal-hint .wa { color: var(--term-green); }
+
+/* mobile responsive */
+@media (max-width: 800px) {
+  .sidenav { transform: translateX(-100%); width: 260px; }
+  .main {
+    margin-left: 0;
+    margin-top: 96px;
+    height: calc(100vh - 96px);
+    padding: 10px;
+  }
+  .slide {
+    padding: 18px 16px;
+    padding-bottom: 100px;
+    min-height: calc(100vh - 160px);
+  }
+  .content-grid.two, .content-grid.three { grid-template-columns: 1fr; }
+  .three-pillar { flex-direction: column; }
+  .pillar-arrow { transform: rotate(90deg); }
+  .kpi-value { font-size: 36px; }
+  .sh-title { font-size: 16px; }
+  .sh-subtitle { font-size: 18px; }
+  .cover-logo { font-size: 40px; }
+  .cover-italic { font-size: 22px; }
+  .cover-tagline { font-size: 13px; }
+  .status-bar { padding: 6px 10px; gap: 6px; }
+  .sb-brand { font-size: 10px; }
+  .sb-clock { font-size: 16px; padding: 2px 6px; }
+  .slide-counter { font-size: 14px; padding: 3px 8px; }
+  .tb-btn, .founder-btn { font-size: 8px !important; padding: 5px 8px !important; }
+  .founder-wrap { padding-top: 8px; }
+  .founder-bulb { width: 8px; height: 8px; }
+
+  /* ARROW OVERLAP FIX — centered bottom, smaller, translucent */
+  .nav-arrows {
+    bottom: 14px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 22px;
+  }
+  .nav-arrow {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    background: rgba(212, 208, 200, 0.92);
+    backdrop-filter: blur(6px);
+    border-width: 2px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  }
+
+  /* final slide mobile */
+  .final-logo { font-size: 42px; }
+  .final-cta { font-size: 20px; }
+  .final-italic { font-size: 22px; }
+  .easter-egg { font-size: 14px; }
+
+  /* modal mobile */
+  .modal { max-width: 95%; }
+  .modal-body { padding: 16px 14px; }
+  .kpi-grid { gap: 12px; }
+  .kpi-tile { padding: 14px; }
+  .kpi-label { font-size: 9px; }
+  table { font-size: 13px; }
+  td, th { padding: 9px 8px; }
+  .card-title { font-size: 11px; }
+  .card-body { font-size: 13px; }
+  .callout { font-size: 18px; padding: 14px 16px; }
+}
+@media (min-width: 801px) {
+  .sidenav { transform: translateX(0) !important; }
+}
+@media (max-width: 420px) {
+  .cover-logo { font-size: 32px; }
+  .sh-title { font-size: 14px; }
+  .kpi-value { font-size: 28px; }
+  .nav-arrow { width: 40px; height: 40px; font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="status-bar">
+    <div class="sb-brand"><span class="ip">IPNOTEC</span><span class="nost">_RICH_DECK</span></div>
+    <div class="sb-right">
+      <div class="sb-live"><div class="sb-dot"></div>PITCH</div>
+      <div class="tb-controls">
+        <span class="slide-counter">Slide <strong id="curSlideNum">1</strong> / 19</span>
+        <div class="founder-wrap">
+          <div class="founder-bulb"></div>
+          <button class="tb-btn founder-btn" onclick="openFounderModal()">▲ FOUNDER</button>
+        </div>
+        <button class="tb-btn primary" onclick="exportPDF()">↓ PDF</button>
+      </div>
+      <div class="sb-clock" id="sb-clock">--:--</div>
+    </div>
+  </div>
+
+  <div class="sidenav" id="sidenav">
+    <div class="sn-section">PITCH</div>
+    <div class="sn-item active" onclick="goSlide(1)"><span class="sn-num">01</span>Cover</div>
+    <div class="sn-item" onclick="goSlide(2)"><span class="sn-num">02</span>Thesis</div>
+    <div class="sn-item" onclick="goSlide(3)"><span class="sn-num">03</span>Problem</div>
+    <div class="sn-item" onclick="goSlide(4)"><span class="sn-num">04</span>Insight</div>
+    <div class="sn-section">PRODUCT</div>
+    <div class="sn-item" onclick="goSlide(5)"><span class="sn-num">05</span>Two Products</div>
+    <div class="sn-item" onclick="goSlide(6)"><span class="sn-num">06</span>IPNOTEC.COM</div>
+    <div class="sn-item" onclick="goSlide(7)"><span class="sn-num">07</span>MASS</div>
+    <div class="sn-section">MARKET</div>
+    <div class="sn-item" onclick="goSlide(8)"><span class="sn-num">08</span>Why Now</div>
+    <div class="sn-item" onclick="goSlide(9)"><span class="sn-num">09</span>Ask</div>
+    <div class="sn-section">NUMBERS</div>
+    <div class="sn-item" onclick="goSlide(10)"><span class="sn-num">10</span>Unit Econ</div>
+    <div class="sn-item" onclick="goSlide(11)"><span class="sn-num">11</span>Projections</div>
+    <div class="sn-item" onclick="goSlide(12)"><span class="sn-num">12</span>XPR</div>
+    <div class="sn-section">MOAT</div>
+    <div class="sn-item" onclick="goSlide(13)"><span class="sn-num">13</span>Competition</div>
+    <div class="sn-item" onclick="goSlide(14)"><span class="sn-num">14</span>White Space</div>
+    <div class="sn-item" onclick="goSlide(15)"><span class="sn-num">15</span>GTM</div>
+    <div class="sn-section">CLOSE</div>
+    <div class="sn-item" onclick="goSlide(16)"><span class="sn-num">16</span>Team & Shipped</div>
+    <div class="sn-item" onclick="goSlide(17)"><span class="sn-num">17</span>Risks</div>
+    <div class="sn-item" onclick="goSlide(18)"><span class="sn-num">18</span>Series A</div>
+    <div class="sn-item" onclick="goSlide(19)"><span class="sn-num">19</span>Future</div>
+  </div>
+
+  <div class="main" id="main">
+
+    <!-- ===== SLIDE 1 — COVER (FRONT-END SHIPPED badge REMOVED) ===== -->
+    <div class="slide active" id="slide-1">
+      <div class="cover">
+        <div class="cover-logo">IPNOTEC</div>
+        <div class="cover-tagline">India's First Verified Mesh Identity Network</div>
+        <div class="cover-italic">Your Phone is the Router. Your SSID is your Identity.</div>
+        <div class="cover-meta">
+          <div><span>FOUNDER</span><strong>Bharath Bholey</strong></div>
+          <div><span>ENTITY</span><strong>IPNOTEC CORP · OPC</strong></div>
+          <div><span>CIN</span><strong>U63122KA2026OPC214615</strong></div>
+          <div><span>ROUND</span><strong>₹45 Lakhs · Seed</strong></div>
+          <div><span>STAGE</span><strong>Y0 Decision Gate</strong></div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>IPNOTEC CORP · Bengaluru · April 2026</span><span>www.ipnotec.com</span></div>
+    </div>
+
+    <!-- ===== SLIDE 2 — THESIS ===== -->
+    <div class="slide" id="slide-2">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">02 · EXECUTIVE SUMMARY</div>
+          <div class="sh-title">The 30-Second Thesis</div>
+          <div class="sh-subtitle">India Stack solved identity and payments. We're building the third leg.</div>
+        </div>
+        <div class="sh-right"><div class="sh-tag yellow">SEED · ₹45L</div></div>
+      </div>
+      <div class="highlight-box">
+        <div class="highlight-box-text">India has <strong>750 million smartphone users</strong> and <strong>6.3 crore MSMEs</strong> — but no verified, identity-bonded WiFi mesh layer. IPNOTEC turns every phone into a verified hotspot (₹101 one-time) and every MSME venue into a 55-node verified mesh (₹505/month). Seeking <strong>₹45L to deploy 1,001 + 101 in Y0</strong>.</div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-tile yellow"><div class="kpi-label">THE ASK</div><div class="kpi-value yellow">₹45L</div></div>
+        <div class="kpi-tile cyan"><div class="kpi-label">Y0 PILOT</div><div class="kpi-value cyan">1,001+101</div></div>
+        <div class="kpi-tile teal"><div class="kpi-label">Y5 REVENUE</div><div class="kpi-value teal">₹26 Cr</div></div>
+        <div class="kpi-tile orange"><div class="kpi-label">BREAKEVEN</div><div class="kpi-value orange">Year 3</div></div>
+      </div>
+      <div class="callout">India Stack 3.0 — Verified Mesh Identity.</div>
+      <div class="slide-footer"><span>SLIDE 02</span><span>IPNOTEC CORP</span></div>
+    </div>
+
+    <!-- ===== SLIDE 3 — PROBLEM ===== -->
+    <div class="slide" id="slide-3">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">03 · PROBLEM</div>
+          <div class="sh-title">Three Broken Layers</div>
+          <div class="sh-subtitle">750M smartphones + 6.3 Cr MSMEs</div>
+        </div>
+      </div>
+      <div class="content-grid three">
+        <div class="card"><div class="card-title"><span class="card-num">1</span>Personal Hotspot</div><div class="card-body">Anonymous SSIDs — no identity, no session memory.</div></div>
+        <div class="card cyan"><div class="card-title"><span class="card-num">2</span>MSME WiFi</div><div class="card-body">Generic captive portals, no admin layer, no compliance.</div></div>
+        <div class="card yellow"><div class="card-title"><span class="card-num">3</span>Mesh Coordination</div><div class="card-body">WhatsApp groups — no metering, no boundaries.</div></div>
+      </div>
+      <div class="highlight-box"><div class="highlight-box-text">WiFi identity is the missing third leg — regulation is coming.</div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>SEGMENT</th><th class="num">SIZE (INDIA)</th><th>CURRENT TOOL</th><th>WHAT'S MISSING</th></tr></thead>
+          <tbody>
+            <tr><td>Smartphone users</td><td class="num">750 M</td><td>Phone hotspot (anonymous)</td><td class="highlight">Identity-bonded SSID</td></tr>
+            <tr><td>MSMEs</td><td class="num">6.3 Cr</td><td>Generic captive portal</td><td class="highlight">Verified mesh + admin</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span>SLIDE 03</span><span>IPNOTEC CORP</span></div>
+    </div>
+
+    <!-- ===== SLIDE 4 — INSIGHT ===== -->
+    <div class="slide" id="slide-4">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">04 · INSIGHT</div>
+          <div class="sh-title">India Stack Solved Two. We Build Third.</div>
+        </div>
+      </div>
+      <div class="three-pillar">
+        <div class="pillar"><div class="pillar-name">AADHAAR</div><div class="pillar-stat">1.4 B</div></div>
+        <div class="pillar-arrow">+</div>
+        <div class="pillar"><div class="pillar-name">UPI</div><div class="pillar-stat">14 B/mo</div></div>
+        <div class="pillar-arrow">+</div>
+        <div class="pillar us"><div class="pillar-name">IPNOTEC</div><div class="pillar-stat">Mesh Identity</div></div>
+      </div>
+      <div class="callout">India Stack 3.0 — only possible in India today.</div>
+      <div class="slide-footer"><span>SLIDE 04</span></div>
+    </div>
+
+    <!-- ===== SLIDE 5 — TWO PRODUCTS ===== -->
+    <div class="slide" id="slide-5">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">05 · PRODUCT</div>
+          <div class="sh-title">Two Products. One Fabric.</div>
+        </div>
+        <div class="sh-right"><div class="sh-tag live">BOTH SHIPPED</div></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>DIMENSION</th><th>IPNOTEC.COM</th><th>IPNOTEC MASS</th></tr></thead>
+          <tbody>
+            <tr><td>Tagline</td><td class="highlight">Phone-as-Command-Center</td><td class="yellow">Mesh-As-A-Service</td></tr>
+            <tr><td>Pricing</td><td class="highlight">₹101 one-time</td><td class="yellow">₹505/mo + setup</td></tr>
+            <tr><td>Capacity</td><td>11 nodes</td><td>55 nodes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout cyan">Both feed same verified directory.</div>
+      <div class="slide-footer"><span>SLIDE 05</span></div>
+    </div>
+
+    <!-- ===== SLIDE 6 — IPNOTEC.COM ===== -->
+    <div class="slide" id="slide-6">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">06 · IPNOTEC.COM</div>
+          <div class="sh-title">₹101. One Time. Forever Yours.</div>
+        </div>
+      </div>
+      <div class="step-flow">
+        <div class="step"><div class="step-num">01</div><div class="step-text">Email OTP</div></div>
+        <div class="step"><div class="step-num">02</div><div class="step-text">Lock SSID</div></div>
+        <div class="step"><div class="step-num">03</div><div class="step-text">Pay ₹101</div></div>
+        <div class="step"><div class="step-num">04</div><div class="step-text">Verify & GO LIVE</div></div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-tile cyan"><div class="kpi-label">PRICE</div><div class="kpi-value cyan">₹101</div></div>
+        <div class="kpi-tile yellow"><div class="kpi-label">CAPACITY</div><div class="kpi-value yellow">11</div></div>
+        <div class="kpi-tile teal"><div class="kpi-label">MARGIN</div><div class="kpi-value teal">45.5%</div></div>
+      </div>
+      <div class="slide-footer"><span>SLIDE 06</span></div>
+    </div>
+
+    <!-- ===== SLIDE 7 — MASS ===== -->
+    <div class="slide" id="slide-7">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">07 · IPNOTEC MASS</div>
+          <div class="sh-title">55-node verified mesh</div>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-tile yellow"><div class="kpi-label">HW PACKAGE</div><div class="kpi-value yellow">₹50,005</div></div>
+        <div class="kpi-tile cyan"><div class="kpi-label">PLATFORM ONLY</div><div class="kpi-value cyan">₹5,005</div></div>
+        <div class="kpi-tile teal"><div class="kpi-label">SUBSCRIPTION</div><div class="kpi-value teal">₹505/mo</div></div>
+      </div>
+      <div class="slide-footer"><span>SLIDE 07</span></div>
+    </div>
+
+    <!-- ===== SLIDE 8 — WHY NOW ===== -->
+    <div class="slide" id="slide-8">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">08 · WHY NOW</div>
+          <div class="sh-title">36-Month Window</div>
+        </div>
+      </div>
+      <div class="wave-grid">
+        <div class="wave"><div class="wave-trigger">GOVERNMENT</div><div class="wave-title">Smart Cities 2.0</div></div>
+        <div class="wave"><div class="wave-trigger">MSME</div><div class="wave-title">Digital Compliance</div></div>
+        <div class="wave"><div class="wave-trigger">REGULATION</div><div class="wave-title">Identity-Bonded Internet by 2027</div></div>
+      </div>
+      <div class="callout">"Whoever owns the directory by 2028 owns the layer."</div>
+      <div class="slide-footer"><span>SLIDE 08</span></div>
+    </div>
+
+    <!-- ===== SLIDE 9 — THE ASK ===== -->
+    <div class="slide" id="slide-9">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">09 · THE ASK</div>
+          <div class="sh-title">₹45 Lakhs · Y0 Decision Gate</div>
+        </div>
+      </div>
+      <div class="content-grid two">
+        <div><div class="chart-wrap"><canvas id="askChart"></canvas></div></div>
+        <div><div class="table-wrap">
+          <table>
+            <thead><tr><th>BUCKET</th><th class="num">AMOUNT</th></tr></thead>
+            <tbody>
+              <tr><td>Pilot Hardware (101 MASS)</td><td class="num">₹15.0 L</td></tr>
+              <tr><td>Tech/Cloud</td><td class="num">₹9.0 L</td></tr>
+              <tr><td>User Acquisition</td><td class="num">₹6.0 L</td></tr>
+              <tr><td>XPR Fashion</td><td class="num">₹4.5 L</td></tr>
+              <tr><td>Compliance/Legal</td><td class="num">₹3.0 L</td></tr>
+              <tr><td>Team (6mo)</td><td class="num">₹4.5 L</td></tr>
+              <tr><td>Buffer</td><td class="num">₹3.0 L</td></tr>
+              <tr class="total"><td>TOTAL</td><td class="num">₹45.0 L</td></tr>
+            </tbody>
+          </table>
+        </div></div>
+      </div>
+      <div class="slide-footer"><span>SLIDE 09</span></div>
+    </div>
+
+    <!-- ===== SLIDE 10 — UNIT ECONOMICS (FULL CONTENT RESTORED) ===== -->
+    <div class="slide" id="slide-10">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">10 · UNIT ECONOMICS</div>
+          <div class="sh-title">Two SKUs. Both Profitable Day 1.</div>
+          <div class="sh-subtitle">Scale doesn't depend on subsidies.</div>
+        </div>
+      </div>
+
+      <div class="section-label">.COM · PER USER</div>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td>Price (one-time)</td><td class="num cyan">₹101</td></tr>
+            <tr><td>UPI processing (~2%)</td><td class="num">₹2</td></tr>
+            <tr><td>Cloud / lifetime</td><td class="num">₹18</td></tr>
+            <tr><td>Acquisition cost (Y0)</td><td class="num">₹35</td></tr>
+            <tr class="total"><td>Contribution</td><td class="num">₹46 · 45.5%</td></tr>
+            <tr><td>Payback</td><td class="num teal">Instant</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-label">MASS · PER MESH</div>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td>Blended setup (50/50)</td><td class="num yellow">₹27,505</td></tr>
+            <tr><td>Avg BOM (HW only)</td><td class="num">₹14,850</td></tr>
+            <tr><td>Setup contribution</td><td class="num">₹20,080 · 73%</td></tr>
+            <tr><td>Monthly subscription</td><td class="num">₹505</td></tr>
+            <tr><td>Cloud + bandwidth + support</td><td class="num">₹155</td></tr>
+            <tr class="total"><td>Monthly contribution</td><td class="num">₹350 · 69%</td></tr>
+            <tr><td>24-mo LTV</td><td class="num teal">₹28,480</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">"Setup payment covers Y1 fully. Subscription is pure compounding margin from Month 13."</div>
+      <div class="slide-footer"><span>SLIDE 10 · UNIT ECONOMICS</span><span>50/50 BLENDED</span></div>
+    </div>
+
+    <!-- ===== SLIDE 11 — PROJECTIONS (TABLE + KPIs RESTORED) ===== -->
+    <div class="slide" id="slide-11">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">11 · PROJECTIONS</div>
+          <div class="sh-title">Y0 → Y5 · Middle-Ground</div>
+          <div class="sh-subtitle">Discounted from aggressive for new-brand realism.</div>
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="revChart"></canvas></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>YR</th><th class="num">.COM</th><th class="num">MASS</th><th class="num">REV TOTAL</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Y0</strong></td><td class="num">1,001</td><td class="num">101</td><td class="num yellow">₹31.8L</td></tr>
+            <tr><td><strong>Y1</strong></td><td class="num">6.5K</td><td class="num">600</td><td class="num yellow">₹2.13Cr</td></tr>
+            <tr><td><strong>Y2</strong></td><td class="num">20K</td><td class="num">2K</td><td class="num yellow">₹7.07Cr</td></tr>
+            <tr><td><strong>Y3</strong> ✓</td><td class="num">42K</td><td class="num">5K</td><td class="num teal">₹12.0Cr</td></tr>
+            <tr><td><strong>Y4</strong></td><td class="num">68K</td><td class="num">9K</td><td class="num teal">₹17.8Cr</td></tr>
+            <tr class="total"><td><strong>Y5</strong></td><td class="num">90K</td><td class="num">14K</td><td class="num">₹26.0Cr</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile yellow"><div class="kpi-label">Y3 BREAKEVEN</div><div class="kpi-value yellow">₹12 Cr</div><div class="kpi-sub">total revenue</div></div>
+        <div class="kpi-tile cyan"><div class="kpi-label">Y5 REVENUE</div><div class="kpi-value cyan">₹26 Cr</div><div class="kpi-sub">middle-ground</div></div>
+        <div class="kpi-tile teal"><div class="kpi-label">Y5 USERS</div><div class="kpi-value teal">1.04L</div><div class="kpi-sub">.COM + MASS</div></div>
+        <div class="kpi-tile orange"><div class="kpi-label">SEED MULTIPLE</div><div class="kpi-value orange">58×</div><div class="kpi-sub">Y5 / ₹45L</div></div>
+      </div>
+      <div class="slide-footer"><span>SLIDE 11 · Y0–Y5</span><span>MIDDLE-GROUND</span></div>
+    </div>
+
+    <!-- ===== SLIDE 12 — IPNOTEC XPR (FULL CONTENT RESTORED) ===== -->
+    <div class="slide" id="slide-12">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">12 · IPNOTEC XPR</div>
+          <div class="sh-title">Reverse Drop-Ship Tech Fashion</div>
+          <div class="sh-subtitle">Members design. We manufacture on-demand. Zero inventory.</div>
+        </div>
+      </div>
+
+      <div class="callout cyan">"Customers wear the network. The network becomes the brand."</div>
+
+      <div class="content-grid two">
+        <div class="card yellow">
+          <div class="card-title">WHY THIS FITS IPNOTEC</div>
+          <div class="card-body">Every IPNOTEC user has <strong>identity (Aadhaar) + payment (UPI) + community (mesh)</strong>. Adding fashion monetizes the identity, not just connectivity.<br><br>Members earn <strong>10% royalty</strong> on designs that sell.</div>
+        </div>
+
+        <div class="card cyan">
+          <div class="card-title">INDIA FASHION MARKET</div>
+          <div class="card-body">
+            • Apparel: <strong>$115B</strong> (Statista)<br>
+            • D2C fashion: <strong>$18B</strong> (Bain)<br>
+            • Custom/personalized: <strong>$2.4B</strong> · 22% CAGR<br>
+            • Tech-merch: <strong>$850M</strong> (Shopify India)
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>YR</th><th class="num">XPR REV</th><th>STAGE</th></tr></thead>
+          <tbody>
+            <tr><td>Y0</td><td class="num">—</td><td>MVP build</td></tr>
+            <tr><td>Y1</td><td class="num">₹6L</td><td>200 designs</td></tr>
+            <tr><td>Y2</td><td class="num">₹22L</td><td>Royalty engine</td></tr>
+            <tr><td>Y3</td><td class="num cyan">₹50L</td><td>Profitable</td></tr>
+            <tr><td>Y4</td><td class="num">₹1.05Cr</td><td>Standalone</td></tr>
+            <tr class="total"><td>Y5</td><td class="num">₹2.0Cr</td><td>5-8% of total</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="slide-footer"><span>SLIDE 12 · IPNOTEC XPR</span><span>FASHION</span></div>
+    </div>
+
+    <!-- ===== SLIDE 13 — COMPETITIVE MAP (8 CARDS RESTORED) ===== -->
+    <div class="slide" id="slide-13">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">13 · COMPETITIVE</div>
+          <div class="sh-title">Honest Map · 8 Players</div>
+          <div class="sh-subtitle">We respect every player here. None solve all 5 layers.</div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">TANAZA · Cloud WiFi</div>
+          <div class="card-body">SMB captive portal. <strong>Gap:</strong> No identity bond, no mesh, no India.</div>
+        </div>
+        <div class="card cyan">
+          <div class="card-title">CISCO MERAKI · Enterprise</div>
+          <div class="card-body">Mesh capability. <strong>Gap:</strong> ₹2L+ per node, no Aadhaar.</div>
+        </div>
+        <div class="card yellow">
+          <div class="card-title">GLOCALME / SOLIS · Hotspot</div>
+          <div class="card-body">Phone-replacement device. <strong>Gap:</strong> Hardware-only, no identity.</div>
+        </div>
+        <div class="card teal">
+          <div class="card-title">JIOFI / AIRTEL · Telco</div>
+          <div class="card-body">Mass-market WiFi. <strong>Gap:</strong> Carrier-locked, no SSID identity.</div>
+        </div>
+        <div class="card orange">
+          <div class="card-title">TATA NEU / RAILTEL · Public</div>
+          <div class="card-body">Smart City scale. <strong>Gap:</strong> Govt infra, no individual ownership.</div>
+        </div>
+        <div class="card violet">
+          <div class="card-title">WHATSAPP · Coordination</div>
+          <div class="card-body">Social mesh. <strong>Gap:</strong> No connectivity, no metering, pure noise.</div>
+        </div>
+        <div class="card red">
+          <div class="card-title">APNA / CUTSHORT · Identity</div>
+          <div class="card-body">Aadhaar-verified network. <strong>Gap:</strong> Different vertical, no SSID.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">WIFI-SOFT / TIKONA · India</div>
+          <div class="card-body">SMB WiFi. <strong>Gap:</strong> No identity bond, no mesh fabric.</div>
+        </div>
+      </div>
+
+      <div class="callout">"No single player covers more than 2 of the 5 layers we own."</div>
+
+      <div class="slide-footer"><span>SLIDE 13 · COMPETITIVE</span><span>HONEST MAP</span></div>
+    </div>
+
+    <!-- ===== SLIDE 14 — WHITE SPACE (5x5 MATRIX RESTORED) ===== -->
+    <div class="slide" id="slide-14">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">14 · WHITE SPACE</div>
+          <div class="sh-title">5 Layers. We Own All 5.</div>
+          <div class="sh-subtitle">Copying any layer = easy. Copying the combo = rebuilding 4 products.</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;">LAYER</th>
+              <th>TANZ</th>
+              <th>MRKI</th>
+              <th>JIO</th>
+              <th>WAPP</th>
+              <th class="us-th">US</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Phone-as-Router</td>
+              <td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td>
+              <td class="us-col check">✓</td>
+            </tr>
+            <tr>
+              <td>Permanent SSID ID</td>
+              <td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td>
+              <td class="us-col check">✓</td>
+            </tr>
+            <tr>
+              <td>Aadhaar+GST verify</td>
+              <td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td>
+              <td class="us-col check">✓</td>
+            </tr>
+            <tr>
+              <td>55-node mesh</td>
+              <td class="cross">—</td><td class="check">✓</td><td class="cross">—</td><td class="cross">—</td>
+              <td class="us-col check">✓</td>
+            </tr>
+            <tr>
+              <td>India-native pricing</td>
+              <td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td>
+              <td class="us-col check">✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box">
+        <div class="highlight-box-text">
+          <strong>The moat:</strong> Copying all 5 = rebuilding 4 different products + getting Aadhaar+GST API access + accepting India-native pricing. <strong>24-month head start, minimum.</strong>
+        </div>
+      </div>
+
+      <div class="callout cyan">"NPCI didn't win UPI by being best at one thing. It won by being the only entity at the intersection. Same playbook."</div>
+
+      <div class="slide-footer"><span>SLIDE 14 · WHITE SPACE</span><span>CATEGORY MOAT</span></div>
+    </div>
+
+    <!-- ===== SLIDE 15 — GTM (FULL CONTENT RESTORED) ===== -->
+    <div class="slide" id="slide-15">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">15 · GO-TO-MARKET</div>
+          <div class="sh-title">3 Channels · Zero Paid Ads</div>
+          <div class="sh-subtitle">Founder-led + community-led. Capital-efficient pilot.</div>
+        </div>
+      </div>
+
+      <div class="card yellow">
+        <div class="card-title">01 · FOUNDER-LED MSME</div>
+        <div class="card-body">Direct demos to coworking, cafés, clinics in Bengaluru — HSR, Indiranagar, Koramangala.<br><strong>Y0 target: 101 MASS</strong></div>
+      </div>
+
+      <div class="card cyan">
+        <div class="card-title">02 · CLUBICLES CROSS-CHANNEL</div>
+        <div class="card-body">CLUBICLES LLP (IPNOTEC sub-product) is a coworking space aggregating platform — its venues are natural MASS deployment sites.<br><strong>Y0 target: 600 .COM</strong></div>
+      </div>
+
+      <div class="card teal">
+        <div class="card-title">03 · COMMUNITY + WARM PIPELINE</div>
+        <div class="card-body">Direct outreach via founder's existing network of operators across Bengaluru.<br><strong>Y0 target: 401 .COM</strong></div>
+      </div>
+
+      <div class="content-grid two">
+        <div class="card orange">
+          <div class="card-title">UNIT ECONOMICS CHECK</div>
+          <div class="card-body">CAC ≈ <strong>₹35/.COM</strong> · ₹3,000/MASS. Total Y0 acquisition spend = <strong>₹6L</strong> for full pilot cohort.</div>
+        </div>
+        <div class="card violet">
+          <div class="card-title">Y1+ UNLOCK CHANNELS</div>
+          <div class="card-body">• Smart City RFP responses<br>• Karnataka Beyond Bengaluru programme<br>• BSNL / Vi telco partnerships<br>• MSME associations (FKCCI, NASSCOM 10K)</div>
+        </div>
+      </div>
+
+      <div class="slide-footer"><span>SLIDE 15 · GTM</span><span>3 CHANNELS · ZERO PAID</span></div>
+    </div>
+
+    <!-- ===== SLIDE 16 — TEAM & SHIPPED (FULL CONTENT RESTORED) ===== -->
+    <div class="slide" id="slide-16">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">16 · TEAM & TRACTION</div>
+          <div class="sh-title">Built by an Operator</div>
+          <div class="sh-subtitle">Shipped, not slideware. Pre-funding products live.</div>
+        </div>
+      </div>
+
+      <div class="shipped-callout">
+        <div class="shipped-callout-text">
+          <strong>This isn't a Figma deck.</strong> IPNOTEC has shipped <strong>full working front-end emulations</strong> of both products — IPNOTEC.COM (10-screen SPA) and RECON 505 (admin, sweep, 24-hr tape, geo-lock, Aadhaar flow). <strong>Paused by design</strong> for the right team and investors who can see the future.
+        </div>
+      </div>
+
+      <div class="card yellow">
+        <div class="card-title">BHARATH BHOLEY · Founder &amp; CEO</div>
+        <div class="card-body">
+          <strong>20 years</strong> across MphasiS, Goldman Sachs, Cognizant, Ericsson.<br>
+          MBA Manipal · BE Information Science UVCE Bengaluru.<br><br>
+          Built IPNOTEC ecosystem 2025–26 as working HTML SPAs — not mockups. Single-founder pre-seed by design.
+        </div>
+      </div>
+
+      <div class="card cyan">
+        <div class="card-title">CLUBICLES LLP · Sub-Product</div>
+        <div class="card-body">
+          <strong>Coworking space aggregating platform.</strong> Formal sub-entity under IPNOTEC.<br><br>
+          Provides natural deployment surface for MASS — every CLUBICLES venue is a target for the 55-node mesh.
+        </div>
+      </div>
+
+      <div class="expandable" onclick="this.classList.toggle('open')">
+        <div class="exp-header">
+          <span>▸ FOUNDER'S OTHER BUILDS</span>
+          <span class="exp-arrow">▸</span>
+        </div>
+        <div class="exp-body">
+          Small-footprint side-projects — <em>not part of IPNOTEC pitch surface</em>:<br>
+          • <a href="https://www.jobz.bar" target="_blank" onclick="event.stopPropagation()">www.jobz.bar</a> — hospitality careers<br>
+          • <a href="https://www.carobar.live" target="_blank" onclick="event.stopPropagation()">www.carobar.live</a> — car stock-exchange<br>
+          • <a href="https://bhratha.ltd" target="_blank" onclick="event.stopPropagation()">bhratha.ltd</a> — biking community<br><br>
+          <em>These show shipping velocity. The thesis is IPNOTEC.</em>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile yellow"><div class="kpi-label">SHIPPED</div><div class="kpi-value yellow">2</div><div class="kpi-sub">SPAs · live</div></div>
+        <div class="kpi-tile cyan"><div class="kpi-label">SCREENS</div><div class="kpi-value cyan">25+</div><div class="kpi-sub">across both</div></div>
+      </div>
+
+      <div class="slide-footer"><span>SLIDE 16 · TEAM</span><span>NOT FIGMA</span></div>
+    </div>
+
+    <!-- ===== SLIDE 17 — RISKS (6 CARDS RESTORED) ===== -->
+    <div class="slide" id="slide-17">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">17 · RISKS &amp; PLAN</div>
+          <div class="sh-title">Honest Risks · Forward Plan</div>
+          <div class="sh-subtitle">No fictional credentials. Real risks. What ₹45L explicitly funds.</div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card red">
+          <div class="card-title">AADHAAR API ACCESS</div>
+          <div class="card-body"><strong>Today:</strong> Not yet applied. UIDAI requires verified entity + use case.<br><strong>Plan:</strong> Apply for UIDAI sandbox Month 1. OPC + GST already in place.</div>
+        </div>
+        <div class="card orange">
+          <div class="card-title">HARDWARE SOURCING</div>
+          <div class="card-body"><strong>Today:</strong> No vendor contracts. Pilot specs proven on reference HW.<br><strong>Plan:</strong> Identify 2 partners Month 2. Begin assembly Month 3 from ₹15L.</div>
+        </div>
+        <div class="card yellow">
+          <div class="card-title">TRAI / REGULATORY</div>
+          <div class="card-body"><strong>Today:</strong> No telecom advisor on retainer. Watching public consultations.<br><strong>Plan:</strong> Engage advisor from ₹3L compliance bucket.</div>
+        </div>
+        <div class="card teal">
+          <div class="card-title">MSME ADOPTION VELOCITY</div>
+          <div class="card-body"><strong>Today:</strong> Unknown — emulations tested, real deploys not yet run.<br><strong>Plan:</strong> 50/50 HW/BYOH split de-risks sticker shock. Y0 cohort = direct learning.</div>
+        </div>
+        <div class="card violet">
+          <div class="card-title">FOUNDER DEPENDENCY</div>
+          <div class="card-body"><strong>Today:</strong> Single-founder. All IP in IPNOTEC OPC.<br><strong>Plan:</strong> First engineer hire Month 1–2 = co-builder track.</div>
+        </div>
+        <div class="card cyan">
+          <div class="card-title">CAPITAL RUNWAY</div>
+          <div class="card-body"><strong>Today:</strong> ₹45L = 12-month runway at ₹3.75L/mo burn.<br><strong>Plan:</strong> Y0 milestone unlocks Series A Q4 2027.</div>
+        </div>
+      </div>
+
+      <div class="callout cyan">"We're not pretending we've done what the funding is meant to enable. ₹45L is the unlock — not a victory lap."</div>
+
+      <div class="slide-footer"><span>SLIDE 17 · RISKS</span><span>HONEST FORWARD PLAN</span></div>
+    </div>
+
+    <!-- ===== SLIDE 18 — SERIES A PATH (FULL CONTENT RESTORED) ===== -->
+    <div class="slide" id="slide-18">
+      <div class="slide-header">
+        <div class="sh-left">
+          <div class="sh-eyebrow">18 · WHAT ₹45L UNLOCKS</div>
+          <div class="sh-title">Series A in 18 Months</div>
+          <div class="sh-subtitle">Y0 trigger conditions: clean, measurable, binary.</div>
+        </div>
+      </div>
+
+      <div class="card cyan">
+        <div class="card-title">Y0 → SERIES A TRIGGERS</div>
+        <div class="card-body">
+          <strong>1.</strong> 1,001 active .COM users (proof: SSIDs work)<br>
+          <strong>2.</strong> 101 live MASS deployments (proof: MSME unit econ)<br>
+          <strong>3.</strong> 500+ daily active mesh nodes (proof: network effects)<br>
+          <strong>4.</strong> 1 Smart City pilot conversation initiated<br>
+          <strong>5.</strong> XPR MVP shipped with 200+ designs
+        </div>
+      </div>
+
+      <div class="section-label">SERIES A ROUND PROFILE · Q4 2027</div>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td>Round size</td><td class="num yellow">₹8 – 12 Cr</td></tr>
+            <tr><td>Post-money target</td><td class="num cyan">₹40 – 60 Cr</td></tr>
+            <tr><td>Lead profile</td><td class="num">Indian VC + corporate</td></tr>
+            <tr><td>Use of funds</td><td class="num">Scale: 10K MSME · 50K .COM</td></tr>
+            <tr><td>Trigger</td><td class="num teal">Y0 milestones met</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box">
+        <div class="highlight-box-text">
+          If we hit Y0 milestones, we're not raising on slides — we're raising on a verified directory of <strong>1,000+ identity-bonded SSIDs and 100+ live MSME meshes.</strong> That's not a pitch. That's a moat.
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile yellow"><div class="kpi-label">SEED NOW</div><div class="kpi-value yellow">₹45L</div><div class="kpi-sub">Y0 gate</div></div>
+        <div class="kpi-tile cyan"><div class="kpi-label">SERIES A</div><div class="kpi-value cyan">₹8–12Cr</div><div class="kpi-sub">Q4 2027</div></div>
+        <div class="kpi-tile teal"><div class="kpi-label">Y5 REVENUE</div><div class="kpi-value teal">₹26Cr</div><div class="kpi-sub">middle-ground</div></div>
+        <div class="kpi-tile orange"><div class="kpi-label">Y5 NODES</div><div class="kpi-value orange">17L+</div><div class="kpi-sub">verified mesh</div></div>
+      </div>
+
+      <div class="slide-footer"><span>SLIDE 18 · SERIES A PATH</span><span>Q4 2027</span></div>
+    </div>
+
+    <!-- ===== SLIDE 19 — FINAL (URL REMOVED, CTA CLICKABLE, VIOLET EASTER EGG) ===== -->
+    <div class="slide" id="slide-19">
+      <div class="final">
+        <div class="final-logo">IPNOTEC</div>
+        <a href="https://www.ipnotec.vip" target="_blank" rel="noopener" class="final-cta-link" aria-label="Open ipnotec.vip">
+          <div class="final-cta">STEP INTO<br>THE FUTURE →</div>
+        </a>
+        <div class="final-line"></div>
+        <div class="final-italic">A Future Signal is Waiting</div>
+        <div class="easter-egg">◆ CLICK ABOVE · EASTER EGG ◆</div>
+        <div class="final-footer">
+          IPNOTEC CORP<br>
+          CIN: U63122KA2026OPC214615<br>
+          BHARATH BHOLEY · BENGALURU · APRIL 2026
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="nav-arrows">
+    <button class="nav-arrow" id="prevBtn" onclick="prevSlide()">‹</button>
+    <button class="nav-arrow" id="nextBtn" onclick="nextSlide()">›</button>
+  </div>
+</div>
+
+<!-- ============= FOUNDER MODAL ============= -->
+<div class="modal-overlay" id="founderModal" onclick="if(event.target===this)closeFounderModal()">
+  <div class="modal">
+    <div class="modal-titlebar">
+      <span>■ CONNECT_WITH_FOUNDER.EXE</span>
+      <button class="modal-close" onclick="closeFounderModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-intro">Ping Bharath Bholey directly on WhatsApp.</div>
+
+      <div class="modal-field">
+        <label>NAME <span class="req">*</span></label>
+        <input type="text" id="founderName" placeholder="Your full name" autocomplete="name">
+      </div>
+
+      <div class="modal-field">
+        <label>DESIGNATION <span class="req">*</span></label>
+        <input type="text" id="founderDesig" placeholder="e.g. Partner, VC · Fund Name" autocomplete="organization-title">
+      </div>
+
+      <div class="modal-field">
+        <label>REGARDING</label>
+        <select id="founderRegarding">
+          <option value="Investment">Investment</option>
+          <option value="Partnership">Partnership</option>
+          <option value="Pilot">Pilot</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <button class="modal-submit" onclick="sendWhatsApp()">► PING ON WHATSAPP</button>
+
+      <div class="modal-err" id="modalErr">! NAME AND DESIGNATION ARE REQUIRED</div>
+      <div class="modal-hint">Opens WhatsApp with <span class="wa">+91 62923 06090</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============= SLIDE NAV ============= */
+let curSlide = 1;
+const total = 19;
+
+function goSlide(n) {
+  if (n < 1 || n > total) return;
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.getElementById('slide-' + n).classList.add('active');
+  document.querySelectorAll('.sn-item').forEach((it, idx) => {
+    if (idx + 1 === n) it.classList.add('active');
+    else it.classList.remove('active');
+  });
+  document.getElementById('curSlideNum').innerText = n;
+  curSlide = n;
+  document.getElementById('main').scrollTo({ top: 0, behavior: 'smooth' });
+  if (n === 9) renderAskChart();
+  if (n === 11) renderRevChart();
+  // auto-close sidenav on mobile after pick
+  if (window.innerWidth <= 800) {
+    const sn = document.getElementById('sidenav');
+    sn.style.transform = 'translateX(-100%)';
+  }
+}
+function nextSlide() { if (curSlide < total) goSlide(curSlide + 1); }
+function prevSlide() { if (curSlide > 1) goSlide(curSlide - 1); }
+
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('founderModal').classList.contains('open')) {
+    if (e.key === 'Escape') closeFounderModal();
+    return;
+  }
+  if (e.key === 'ArrowRight') nextSlide();
+  if (e.key === 'ArrowLeft') prevSlide();
+});
+
+/* ============= CHARTS ============= */
+let askChart, revChart;
+function renderAskChart() {
+  if (askChart) return;
+  const ctx = document.getElementById('askChart');
+  if (ctx) askChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Hardware','Tech','Acq','XPR','Compliance','Team','Buffer'],
+      datasets: [{
+        data: [15,9,6,4.5,3,4.5,3],
+        backgroundColor: ['#33FF00','#00C8FF','#FFB000','#FF6200','#BF00FF','#008000','#808080']
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#ccc', font: { size: 12 } } } }
+    }
+  });
+}
+function renderRevChart() {
+  if (revChart) return;
+  const ctx = document.getElementById('revChart');
+  if (ctx) revChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Y0','Y1','Y2','Y3','Y4','Y5'],
+      datasets: [
+        { label: '.COM', data: [0.01,0.056,0.136,0.222,0.263,0.222], backgroundColor: '#00C8FF' },
+        { label: 'MASS Setup', data: [0.278,1.65,5.50,8.25,11.0,13.75], backgroundColor: '#FFB000' },
+        { label: 'MASS Sub', data: [0.03,0.364,1.21,3.03,5.45,8.48], backgroundColor: '#00B294' },
+        { label: 'XPR', data: [0,0.06,0.22,0.50,1.05,2.00], backgroundColor: '#FF6200' }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: { ticks: { callback: (v) => '₹' + v + ' Cr', color: '#ccc' } },
+        x: { ticks: { color: '#ccc' } }
+      },
+      plugins: { legend: { labels: { color: '#ccc' } } }
+    }
+  });
+}
+
+/* ============= PDF EXPORT ============= */
+async function exportPDF() {
+  const btn = document.querySelector('.tb-btn.primary');
+  const oldText = btn.innerText;
+  btn.innerText = '⏳ PDF...';
+  btn.disabled = true;
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
+  const slides = document.querySelectorAll('.slide');
+  const original = curSlide;
+  for (let i = 0; i < slides.length; i++) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[i].classList.add('active');
+    if (i === 8) renderAskChart();
+    if (i === 10) renderRevChart();
+    await new Promise(r => setTimeout(r, 300));
+    const canvas = await html2canvas(slides[i], { backgroundColor: '#000000', scale: 1.5 });
+    const img = canvas.toDataURL('image/jpeg', 0.92);
+    const pageW = pdf.internal.pageSize.getWidth();
+    const imgW = pageW - 40;
+    const imgH = (canvas.height * imgW) / canvas.width;
+    if (i > 0) pdf.addPage();
+    pdf.addImage(img, 'JPEG', 20, 20, imgW, imgH);
+  }
+  slides.forEach(s => s.classList.remove('active'));
+  slides[original - 1].classList.add('active');
+  pdf.save('IPNOTEC_RICH_DECK.pdf');
+  btn.innerText = '✓ Done';
+  setTimeout(() => { btn.innerText = oldText; btn.disabled = false; }, 2000);
+}
+
+/* ============= CLOCK ============= */
+function updateClock() {
+  let d = new Date();
+  document.getElementById('sb-clock').innerText =
+    d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+/* ============= FOUNDER MODAL ============= */
+function openFounderModal() {
+  document.getElementById('founderModal').classList.add('open');
+  setTimeout(() => document.getElementById('founderName').focus(), 100);
+}
+function closeFounderModal() {
+  document.getElementById('founderModal').classList.remove('open');
+  document.getElementById('modalErr').classList.remove('show');
+}
+function sendWhatsApp() {
+  const name = document.getElementById('founderName').value.trim();
+  const desig = document.getElementById('founderDesig').value.trim();
+  const regarding = document.getElementById('founderRegarding').value;
+  const errEl = document.getElementById('modalErr');
+
+  if (!name || !desig) {
+    errEl.classList.add('show');
+    return;
+  }
+  errEl.classList.remove('show');
+
+  const msg = `I would like to connect with IPNOTEC regarding ${regarding}.\n\nName: ${name}\nDesignation: ${desig}\n\nPlease ping me on WhatsApp.`;
+  const url = `https://wa.me/916292306090?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank', 'noopener');
+  closeFounderModal();
+
+  // reset fields
+  document.getElementById('founderName').value = '';
+  document.getElementById('founderDesig').value = '';
+  document.getElementById('founderRegarding').value = 'Investment';
+}
+
+/* ============= MOBILE SIDENAV TOGGLE ============= */
+document.querySelector('.sb-brand')?.addEventListener('click', () => {
+  if (window.innerWidth <= 800) {
+    const sn = document.getElementById('sidenav');
+    const cur = sn.style.transform;
+    sn.style.transform = (cur === 'translateX(0px)' || cur === 'translateX(0)') ? 'translateX(-100%)' : 'translateX(0px)';
+  }
+});
+
+goSlide(1);
+</script>
+</body>
+</html>
